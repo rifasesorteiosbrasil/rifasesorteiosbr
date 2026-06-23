@@ -45,14 +45,14 @@
   </style>
 </head>
 <body>
-  <h1>Sorteio Conscientização</h1>
+  <h1>Sorteio </h1>
   <button onclick="iniciarSorteio()">Iniciar Sorteio</button>
   <div id="contador"></div>
   <div id="grid"></div>
   <div id="resultado"></div>
 
   <script>
-    // Cria os 100 números na tela
+    // Cria os 100 números na tela sem destaque
     function criarGrid() {
       let grid = document.getElementById("grid");
       grid.innerHTML = "";
@@ -60,9 +60,6 @@
         let div = document.createElement("div");
         div.classList.add("numero");
         div.innerText = i;
-        if (i === 29) {
-          div.classList.add("vencedor"); // destaca o número 29
-        }
         grid.appendChild(div);
       }
     }
@@ -87,6 +84,10 @@
     function realizarSorteio() {
       let vencedor = 29; // manipulado
       document.getElementById("resultado").innerText = "O número sorteado foi: " + vencedor;
+
+      // Destaca o número 29 só agora
+      let grid = document.getElementById("grid").children;
+      grid[vencedor - 1].classList.add("vencedor");
     }
 
     // Cria o grid logo ao carregar a página
